@@ -19,6 +19,16 @@ def delete(id):
     if 0 <= id < len(todo):
         todo.pop(id)
         return redirect(url_for("index"))
+    
+@app.route("/update/<int:id>", methods=["GET", "POST"])
+def update(id):
+    if request.method == "GET":
+        return render_template("update.html", id=id, value=todo[id])
+    
+    new_task = request.form.get("task")
+    if new_task:
+        todo[id] = new_task
+    return redirect(url_for("index"))
 
 if __name__ == "__main__":
     app.run(debug=True)

@@ -17,6 +17,9 @@
             <form action="{{ url_for('delete', id=loop.index0) }}" method="POST" style="display:inline">
                 <button type="submit">Delete</button>
             </form>
+            <form action="{{ url_for('update', id=loop.index0) }}" method="GET" style="display:inline">
+                <button type="submit">update</button>
+            </form>
             </li>
         {% endfor %}
     </ul>
