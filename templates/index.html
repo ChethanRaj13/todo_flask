@@ -13,7 +13,11 @@
 
     <ul>
         {% for item in todos %}
-            <li>{{ item }}</li>
+            <li>{{ item }}
+            <form action="{{ url_for('delete', id=loop.index0) }}" method="POST" style="display:inline">
+                <button type="submit">Delete</button>
+            </form>
+            </li>
         {% endfor %}
     </ul>
 </body>
