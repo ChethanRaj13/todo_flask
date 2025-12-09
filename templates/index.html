@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<link rel="stylesheet" href="static/style.css">
 <html>
 <head>
     <title>Todo App</title>
@@ -8,17 +9,17 @@
 
     <form method="POST">
         <input type="text" name="task" placeholder="Add a task">
-        <button type="submit">Add</button>
+        <button type="submit" class="btn add">Add</button>
     </form>
 
     <ul>
         {% for item in todos %}
             <li>{{ item }}
             <form action="{{ url_for('delete', id=loop.index0) }}" method="POST" style="display:inline">
-                <button type="submit">Delete</button>
+                <button class = "btn delete" type="submit">Delete</button>
             </form>
             <form action="{{ url_for('update', id=loop.index0) }}" method="GET" style="display:inline">
-                <button type="submit">update</button>
+                <button class = "btn edit" type="submit">update</button>
             </form>
             </li>
         {% endfor %}
